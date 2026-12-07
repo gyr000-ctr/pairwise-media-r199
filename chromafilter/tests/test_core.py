@@ -40,7 +40,7 @@ CASES = [
     ('bad_rgb', lambda: (_c().chroma_size(), _raises(lambda: _c().to420([[(0.1, 0.1, 0.1)]])))[1]),
     ('out_of_range', lambda: (_c().chroma_size(), _raises(lambda: _c().to420([[(1.5, 0.1, 0.1)] * W] * H)))[1]),
     ('nan_pixel', lambda: (_c().chroma_size(), _raises(lambda: _c().to420([[(float('nan'), 0.1, 0.1)] * W] * H)))[1]),
-    ('upsample_copy', lambda: (_c().to444(*_c().to420(FLAT)), _c().to444(*_c().to420(FLAT))[0][0][1] == _c().to444(*_c().to420(FLAT))[0][1][1])),
+    ('upsample_copy', lambda: (_c().to444(*_c().to420(FLAT)), _c().to444(*_c().to420(FLAT))[0][0][1] == _c().to444(*_c().to420(FLAT))[0][1][1])[1]),
     ('perf_200k', lambda: _under(lambda: _c().to444(*_c().to420(FLAT)), 0.3)),
 ]
 
